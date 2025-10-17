@@ -1,0 +1,843 @@
+```html
+<!-- 
+  DECLARACIÓN DEL TIPO DE DOCUMENTO
+  Indica al navegador que este es un documento HTML5
+-->
+<!DOCTYPE html>
+
+<!-- 
+  ELEMENTO RAIZ DEL DOCUMENTO HTML
+  lang="es" especifica que el contenido está en español
+-->
+<html lang="es">
+
+<!-- 
+  CABECERA DEL DOCUMENTO
+  Contiene metadatos, título y estilos - no es visible directamente
+-->
+<head>
+  <!-- 
+    CODIFICACIÓN DE CARACTERES
+    UTF-8 permite mostrar correctamente caracteres especiales del español (ñ, á, é, í, ó, ú)
+  -->
+  <meta charset="UTF-8">
+  
+  <!-- 
+    CONFIGURACIÓN PARA DISPOSITIVOS MÓVILES
+    width=device-width: se adapta al ancho del dispositivo
+    initial-scale=1.0: sin zoom inicial
+  -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <!-- 
+    TÍTULO DE LA PÁGINA
+    Aparece en la pestaña del navegador, no confundir con el título visible de la página
+  -->
+  <title>RECUERDOS INOLVIDABLES - YPFB</title>
+
+  <!-- 
+    SECCIÓN DE ESTILOS CSS
+    Define todos los aspectos visuales: colores, tamaños, fuentes, disposición
+  -->
+  <style>
+    /* 
+      SELECTOR UNIVERSAL *
+      Aplica estos estilos a TODOS los elementos de la página
+    */
+    * { 
+      /* 
+        MODELO DE CAJA BORDER-BOX
+        Hace que el padding y border se incluyan dentro del width/height total
+        Ejemplo: si width: 100px y padding: 10px, el ancho total será 100px (no 120px)
+      */
+      box-sizing: border-box; 
+      
+      /* 
+        COMPORTAMIENTO DE SCROLL SUAVE
+        Cuando se hace clic en enlaces internos (#fundacion, #expansion, etc.)
+        el desplazamiento es animado en lugar de ser un salto brusco
+      */
+      scroll-behavior: smooth; 
+    }
+    
+    /* 
+      ESTILOS DEL CUERPO (BODY)
+      body contiene todo el contenido visible de la página
+    */
+    body { 
+      /* Elimina los márgenes automáticos que ponen los navegadores */
+      margin: 0; 
+      
+      /* 
+        FUENTE DE TEXTO
+        'Segoe UI' es la fuente principal, si no está disponible usa Arial, luego sans-serif
+      */
+      font-family: 'Segoe UI', Arial, sans-serif; 
+      
+      /* Color de fondo de toda la página - gris muy claro */
+      background-color: #f5f7fa; 
+      
+      /* Color del texto principal - gris oscuro */
+      color: #333; 
+      
+      /* 
+        ALTURA DE LÍNEA
+        1.6 significa 160% del tamaño de fuente - más espacio entre líneas para mejor lectura
+      */
+      line-height: 1.6;
+    }
+    
+    /* 
+      ENCABEZADO FIJO
+      La barra superior que se mantiene visible al hacer scroll hacia abajo
+    */
+    header { 
+      /* Posicionamiento fijo - no se mueve con el scroll */
+      position: fixed; 
+      
+      /* Pegado al borde superior de la pantalla */
+      top: 0; 
+      
+      /* Ocupa el 100% del ancho disponible */
+      width: 100%; 
+      
+      /* 
+        FONDO CON DEGRADADO
+        linear-gradient crea una transición suave entre dos colores
+        135deg es el ángulo del degradado (de esquina inferior izquierda a superior derecha)
+        #003366 (azul muy oscuro) a #004080 (azul oscuro)
+      */
+      background: linear-gradient(135deg, #003366 0%, #004080 100%); 
+      
+      /* Color del texto en blanco para contraste */
+      color: white; 
+      
+      /* 
+        FLEXBOX - SISTEMA DE DISEÑO
+        Organiza los elementos hijos (hijos directos) en una fila flexible
+      */
+      display: flex; 
+      
+      /* 
+        JUSTIFICACIÓN DE CONTENIDO
+        space-between: el primer elemento a la izquierda, el último a la derecha, 
+        y el espacio sobrante se distribuye entre ellos
+      */
+      justify-content: space-between; 
+      
+      /* Centra verticalmente todos los elementos dentro del header */
+      align-items: center; 
+      
+      /* 
+        ESPACIO INTERNO (PADDING)
+        15px arriba y abajo, 5% a izquierda y derecha
+        % se adapta al ancho de la pantalla
+      */
+      padding: 15px 5%; 
+      
+      /* 
+        ORDEN DE APILAMIENTO (Z-INDEX)
+        Número alto asegura que el header esté siempre por encima de otros elementos
+      */
+      z-index: 1000; 
+      
+      /* 
+        SOMBRA
+        Crea una sombra sutil debajo del header para efecto de elevación
+        rgba(0,0,0,0.2) es negro con 20% de opacidad
+      */
+      box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+    }
+    
+    /* 
+      CLASE .titulo
+      Aplica estilos específicos al elemento con class="titulo"
+    */
+    .titulo { 
+      /* Tamaño de fuente de 24 píxeles */
+      font-size: 24px; 
+      /* Texto en negrita */
+      font-weight: bold; 
+      /* Espacio adicional entre letras para mejor legibilidad */
+      letter-spacing: 0.5px;
+    }
+    
+    /* 
+      CLASE .nombre-empresa
+      Estilos para el texto del nombre de la empresa
+    */
+    .nombre-empresa { 
+      font-size: 16px; 
+      /* Color amarillo corporativo de YPFB */
+      color: #ffcc00; 
+      /* Margen a la izquierda para separarlo del título */
+      margin-left: 15px; 
+      /* Peso de fuente semi-negrita */
+      font-weight: 500;
+    }
+    
+    /* 
+      CLASE .menu-icono
+      El icono de hamburguesa (☰) para el menú móvil
+    */
+    .menu-icono { 
+      /* Tamaño del icono */
+      font-size: 26px; 
+      /* 
+        CURSOR POINTER
+        Cambia el cursor a una mano (👉) cuando se pasa sobre el elemento
+        Indica que es clickeable
+      */
+      cursor: pointer; 
+      /* Siempre visible (en móviles) */
+      display: block; 
+      /* Espacio interno alrededor del icono */
+      padding: 5px;
+    }
+    
+    /* 
+      ELEMENTO nav
+      Contiene los enlaces de navegación del menú
+    */
+    nav { 
+      /* 
+        VISIBILIDAD INICIAL
+        En móviles, el menú empieza oculto
+        Se mostrará al hacer clic en el icono ☰
+      */
+      display: none; 
+      /* 
+        DIRECCIÓN FLEX
+        column: los elementos se apilan verticalmente (uno debajo de otro)
+      */
+      flex-direction: column; 
+      /* Color de fondo azul oscuro */
+      background-color: #004080; 
+      /* 
+        POSICIONAMIENTO ABSOLUTO
+        Se posiciona respecto al primer ancestro con posición relativa (en este caso el viewport)
+      */
+      position: absolute; 
+      /* 70px desde la parte superior */
+      top: 70px; 
+      /* 5% desde el borde derecho */
+      right: 5%; 
+      /* Esquinas redondeadas */
+      border-radius: 8px; 
+      /* 
+        OCULTAR CONTENIDO DESBORDADO
+        Cualquier contenido que sobresalga del contenedor se oculta
+        En este caso, asegura que las esquinas redondeadas se apliquen correctamente
+      */
+      overflow: hidden; 
+      /* Orden de apilamiento (debajo del header) */
+      z-index: 999; 
+      /* Sombra más pronunciada alrededor del menú */
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+      /* Ancho mínimo del menú desplegable */
+      min-width: 200px;
+    }
+    
+    /* 
+      ENLACES DENTRO DEL MENÚ (nav a)
+      Estilos para cada opción del menú de navegación
+    */
+    nav a { 
+      /* 
+        ESPACIO INTERNO (PADDING)
+        12px arriba y abajo, 20px izquierda y derecha
+        Crea área clickeable más grande alrededor del texto
+      */
+      padding: 12px 20px; 
+      /* Color del texto en blanco */
+      color: white; 
+      /* Elimina el subrayado predeterminado de los enlaces */
+      text-decoration: none; 
+      /* Línea divisoria entre elementos del menú */
+      border-bottom: 1px solid #003366; 
+      /* 
+        TRANSICIÓN
+        Crea una animación suave de 0.3 segundos cuando cambia el color de fondo
+      */
+      transition: background 0.3s;
+    }
+    
+    /* 
+      ESTADO HOVER DE LOS ENLACES
+      Se activa cuando el usuario pasa el cursor sobre el enlace
+    */
+    nav a:hover { 
+      /* Cambia el fondo a un azul más claro al hacer hover */
+      background-color: #0059b3; 
+    }
+    
+    /* 
+      ELEMENTOS SECTION
+      Cada section representa una sección de contenido diferente
+    */
+    section { 
+      /* 
+        ESPACIO INTERNO (PADDING)
+        100px arriba - espacio extra para compensar el header fijo
+        5% a los lados - se adapta al tamaño de pantalla
+        60px abajo - espacio después del contenido
+      */
+      padding: 100px 5% 60px; 
+      /* 
+        ANCHO MÁXIMO
+        En pantallas muy grandes, el contenido no se extiende más de 1200px
+        Mejora la legibilidad en monitores grandes
+      */
+      max-width: 1200px; 
+      /* 
+        MARGEN EXTERNO
+        0 arriba, automático a los lados (centra horizontalmente), 30px abajo
+      */
+      margin: 0 auto 30px; 
+      /* Fondo blanco para las secciones */
+      background: white; 
+      /* Esquinas redondeadas de 10px */
+      border-radius: 10px; 
+      /* Sombra sutil alrededor de cada sección */
+      box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+    }
+    
+    /* 
+     ELEMENTOS h2 (TÍTULOS DE SECCIÓN)
+      Estilos para todos los títulos de nivel 2
+    */
+    h2 { 
+      /* Color azul corporativo */
+      color: #003366; 
+      /* 
+        LÍNEA INFERIOR
+        2px de grosor, sólida, color amarillo corporativo
+        Actúa como separador decorativo
+      */
+      border-bottom: 2px solid #ffcc00; 
+      /* Espacio entre el texto y la línea inferior */
+      padding-bottom: 10px; 
+      /* Espacio después del título */
+      margin-bottom: 20px;
+      /* Tamaño de fuente más grande para títulos */
+      font-size: 28px;
+    }
+    
+    /* 
+      ELEMENTOS p (PÁRRAFOS)
+      Estilos para todos los párrafos de texto
+    */
+    p { 
+      /* Tamaño de fuente legible */
+      font-size: 17px; 
+      /* Espacio generoso entre líneas para mejor lectura */
+      line-height: 1.7; 
+      /* 
+        ALINEACIÓN JUSTIFICADA
+        El texto se alinea tanto a izquierda como a derecha
+        Crea un borde uniforme a ambos lados
+      */
+      text-align: justify; 
+      /* Espacio debajo de cada párrafo */
+      margin-bottom: 15px;
+    }
+    
+    /* 
+      CLASE .galeria
+      Contenedor principal para la cuadrícula de imágenes
+    */
+    .galeria { 
+      /* 
+        CSS GRID LAYOUT
+        Sistema de diseño de cuadrícula bidimensional
+      */
+      display: grid; 
+      /* 
+        CONFIGURACIÓN DE COLUMNAS
+        repeat(auto-fit, minmax(280px, 1fr)):
+        - auto-fit: crea tantas columnas como quepan en el contenedor
+        - minmax(280px, 1fr): cada columna tiene mínimo 280px, máximo 1 fracción del espacio
+        - 1fr significa "una fracción" del espacio disponible
+      */
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); 
+      /* Espacio de 25px entre elementos de la cuadrícula */
+      gap: 25px; 
+      /* Espacio de 30px arriba de la galería */
+      margin-top: 30px; 
+    }
+    
+    /* 
+      CLASE .cuadro
+      Cada elemento individual de la galería (imagen + descripción)
+    */
+    .cuadro {
+      /* Fondo gris muy claro */
+      background: #f9f9f9; 
+      /* Esquinas redondeadas */
+      border-radius: 10px; 
+      /* Oculta cualquier contenido que sobresalga de las esquinas redondeadas */
+      overflow: hidden; 
+      /* Sombra sutil alrededor de cada cuadro */
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1); 
+      /* 
+        TRANSICIÓN PARA ANIMACIONES
+        transform y box-shadow cambiarán de forma suave durante 0.3 segundos
+        ease: la animación empieza rápido y termina lento
+      */
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      /* Borde sutil de 1px gris claro */
+      border: 1px solid #eaeaea;
+    }
+    
+    /* 
+      EFECTO HOVER EN CUADROS
+      Se activa cuando el usuario pasa el cursor sobre un cuadro
+    */
+    .cuadro:hover { 
+      /* 
+        TRANSFORMACIÓN
+        translateY(-5px): mueve el elemento 5 píxeles hacia arriba
+        Crea efecto de elevación
+      */
+      transform: translateY(-5px); 
+      /* Sombra más pronunciada para reforzar el efecto de elevación */
+      box-shadow: 0 8px 16px rgba(0,0,0,0.15);
+    }
+    
+    /* 
+      IMÁGENES DENTRO DE LOS CUADROS - CORREGIDAS
+      Ahora se muestran completas como en el proyecto de Ñuflo de Chávez
+    */
+    .cuadro img { 
+      /* 
+        ANCHO AL 100%
+        La imagen ocupa todo el ancho disponible del contenedor .cuadro
+      */
+      width: 100%; 
+      /* 
+        SIN ALTURA FIJA
+        La imagen mantiene su proporción original
+        Se muestra completa sin recortes
+      */
+      height: auto;
+      /* 
+        BORDE INFERIOR
+        Línea amarilla de 3px debajo de cada imagen
+        Actúa como separador visual
+      */
+      border-bottom: 3px solid #ffcc00;
+    }
+    
+    /* 
+      ELEMENTO figcaption
+      Contiene la descripción de cada imagen
+    */
+    .cuadro figcaption { 
+      /* Espacio interno de 20px en todos los lados */
+      padding: 20px; 
+    }
+    
+    /* 
+      TÍTULOS DENTRO DE LAS DESCRIPCIONES
+      Estilos para los títulos h3 dentro de figcaption
+    */
+    .cuadro h3 { 
+      font-size: 20px; 
+      /* Espacio debajo del título */
+      margin-bottom: 10px; 
+      /* Color azul corporativo */
+      color: #004080; 
+    }
+    
+    /* 
+      PÁRRAFOS DENTRO DE LAS DESCRIPCIONES
+      Estilos para los párrafos dentro de figcaption
+    */
+    .cuadro p { 
+      /* Tamaño de fuente ligeramente más pequeño */
+      font-size: 15px; 
+      /* Color gris medio para mejor jerarquía visual */
+      color: #555; 
+      /* Texto alineado a la izquierda (no justificado) */
+      text-align: left;
+    }
+    
+    /* 
+      ELEMENTO footer
+      Pie de página con información de copyright
+    */
+    footer { 
+      /* Texto centrado horizontalmente */
+      text-align: center; 
+      /* Espacio interno de 25px en todos los lados */
+      padding: 25px; 
+      /* 
+        FONDO CON DEGRADADO
+        Igual que el header para consistencia visual
+      */
+      background: linear-gradient(135deg, #003366 0%, #004080 100%); 
+      /* Texto en blanco para contraste */
+      color: white; 
+      /* Espacio de 40px arriba del footer */
+      margin-top: 40px;
+    }
+    
+    /* 
+      BOTÓN "IR ARRIBA"
+      Aparece cuando el usuario hace scroll hacia abajo
+      Permite volver al inicio rápidamente
+    */
+    #top-btn { 
+      /* Posicionamiento fijo - no se mueve con el scroll */
+      position: fixed; 
+      /* 25px desde el borde inferior de la ventana */
+      bottom: 25px; 
+      /* 25px desde el borde derecho de la ventana */
+      right: 25px; 
+      /* Color de fondo azul */
+      background-color: #004080; 
+      /* Color del texto blanco */
+      color: white; 
+      /* Sin borde visible */
+      border: none; 
+      /* Espacio interno: 12px arriba/abajo, 16px izquierda/derecha */
+      padding: 12px 16px; 
+      /* 
+        BORDE REDONDEADO AL 50%
+        Crea un botón circular perfecto
+      */
+      border-radius: 50%; 
+      /* Tamaño de la flecha (↑) */
+      font-size: 18px; 
+      /* Cursor en forma de mano al pasar por encima */
+      cursor: pointer; 
+      /* 
+        VISIBILIDAD INICIAL
+        none: oculto al principio
+        Se mostrará mediante JavaScript cuando el usuario haga scroll
+      */
+      display: none; 
+      /* Sombra alrededor del botón */
+      box-shadow: 0 3px 10px rgba(0,0,0,0.3);
+      /* Transición suave para cambios de color de fondo */
+      transition: background 0.3s;
+    }
+    
+    /* 
+      EFECTO HOVER PARA EL BOTÓN
+      Se activa cuando el usuario pasa el cursor sobre el botón
+    */
+    #top-btn:hover { 
+      /* Cambia a un azul más claro al hacer hover */
+      background-color: #0059b3; 
+    }
+    
+    /* 
+      MEDIA QUERY PARA PANTALLAS DE 768px O MÁS
+      Estos estilos solo se aplican en tablets y computadoras
+    */
+    @media screen and (min-width: 768px) {
+      /* 
+        ICONO DE MENÚ HAMBURGUESA
+        En pantallas grandes no se necesita, el menú está siempre visible
+      */
+      .menu-icono { 
+        display: none; 
+      }
+      
+      /* 
+        MENÚ DE NAVEGACIÓN EN PANTALLAS GRANDES
+        Cambios significativos para el diseño de escritorio
+      */
+      nav { 
+        /* 
+          POSICIÓN ESTÁTICA
+          Vuelve al flujo normal del documento (no absoluta)
+        */
+        position: static; 
+        /* 
+          !IMPORTANT
+          Fuerza que se muestre, sobrescribiendo cualquier display: none
+          En CSS, !important da máxima prioridad a una propiedad
+        */
+        display: flex !important; 
+        /* 
+          DIRECCIÓN FLEX EN FILA
+          Los elementos del menú se alinean horizontalmente
+        */
+        flex-direction: row; 
+        /* 
+          JUSTIFICACIÓN A LA DERECHA
+          Los elementos del menú se alinean al lado derecho
+        */
+        justify-content: flex-end; 
+        /* Fondo transparente para integrarse con el header */
+        background-color: transparent; 
+        /* Sin sombra en el menú de escritorio */
+        box-shadow: none;
+        /* Ancho mínimo automático */
+        min-width: auto;
+      }
+      
+      /* 
+        ENLACES DEL MENÚ EN PANTALLAS GRANDES
+        Estilos específicos para la versión de escritorio
+      */
+      nav a { 
+        /* Sin bordes entre elementos en el menú horizontal */
+        border: none; 
+        /* Texto en blanco */
+        color: white; 
+        /* Espacio de 20px a la izquierda de cada enlace */
+        margin-left: 20px; 
+        /* Menos padding vertical en escritorio */
+        padding: 8px 15px;
+        /* Esquinas ligeramente redondeadas */
+        border-radius: 4px;
+      }
+      
+      /* 
+        SECCIONES EN PANTALLAS GRANDES
+        Ajustes de espaciado para pantallas más grandes
+      */
+      section {
+        /* Más padding vertical en escritorio */
+        padding: 120px 5% 80px;
+      }
+    }
+    
+    /* 
+      MEDIA QUERY PARA PANTALLAS MUY GRANDES (1200px+)
+      Ajustes adicionales para monitores de alta resolución
+    */
+    @media screen and (min-width: 1200px) {
+      section {
+        /* 
+          MENOS PADDING LATERAL EN PANTALLAS MUY ANCHAS
+          El contenido ocupa más espacio horizontal
+        */
+        padding: 120px 2% 80px;
+      }
+    }
+  </style>
+</head>
+
+<!-- 
+  CUERPO DEL DOCUMENTO HTML
+  Todo el contenido visible de la página web está dentro del body
+-->
+<body>
+
+  <!-- 
+    ENCABEZADO VISIBLE
+    Contiene el título, nombre de la empresa y menú de navegación
+    Se mantiene fijo en la parte superior al hacer scroll
+  -->
+  <header>
+    <!-- Contenedor para el título y nombre de empresa -->
+    <div>
+      <!-- Título principal visible en la página -->
+      <span class="titulo">RECUERDOS INOLVIDABLES</span>
+      <!-- Nombre de la empresa con color corporativo -->
+      <span class="nombre-empresa">YPFB - Yacimientos Petrolíferos Fiscales Bolivianos</span>
+    </div>
+    
+    <!-- 
+      ICONO DE MENÚ HAMBURGUESA
+      Solo visible en dispositivos móviles
+      onclick="toggleMenu()" ejecuta la función JavaScript cuando se hace clic
+    -->
+    <div class="menu-icono" onclick="toggleMenu()">☰</div>
+    
+    <!-- 
+      MENÚ DE NAVEGACIÓN PRINCIPAL
+      Contiene enlaces a las diferentes secciones de la página
+    -->
+    <nav id="nav-menu">
+      <!-- 
+        ENLACES INTERNOS
+        href="#fundacion" navega al elemento con id="fundacion"
+        El # indica que es un enlace interno dentro de la misma página
+      -->
+      <a href="#fundacion">Fundación</a>
+      <a href="#expansion">Expansión</a>
+      <a href="#privatizacion">Privatización</a>
+      <a href="#renacionalizacion">Renacionalización</a>
+      <a href="#actualidad">Actualidad</a>
+      <a href="#galeria">Galería</a>
+    </nav>
+  </header>
+
+  <!-- 
+    SECCIÓN FUNDACIÓN
+    Cada sección tiene un id único que coincide con los enlaces del menú
+    El id permite la navegación interna cuando se hace clic en los enlaces
+  -->
+  <section id="fundacion">
+    <h2>Fundación</h2>
+    <p>
+      YPFB fue creada oficialmente el 21 de diciembre de 1936, tras la Guerra del Chaco, con el objetivo de administrar los recursos hidrocarburíferos de Bolivia. Su creación representó un paso clave para la soberanía nacional sobre el petróleo y el gas, otorgando al Estado control sobre la exploración, explotación y comercialización de los recursos energéticos.
+    </p>
+  </section>
+
+  <!-- SECCIÓN EXPANSIÓN -->
+  <section id="expansion">
+    <h2>Expansión Inicial</h2>
+    <p>
+      Durante las décadas de 1940 y 1950, YPFB consolidó sus operaciones en la exploración de campos petroleros en el oriente boliviano, especialmente en Santa Cruz y Tarija. Se construyeron las primeras refinerías y se expandió la red de oleoductos para transportar el crudo hacia los mercados internos y países vecinos. Esta etapa sentó las bases de la industria hidrocarburífera nacional.
+    </p>
+  </section>
+
+  <!-- SECCIÓN PRIVATIZACIÓN -->
+  <section id="privatizacion">
+    <h2>Privatización y Crisis</h2>
+    <p>
+      En la década de 1990, bajo las políticas de apertura económica y privatización, YPFB sufrió reestructuraciones importantes. Algunas operaciones fueron transferidas a empresas privadas y multinacionales, provocando debates políticos y sociales sobre la soberanía energética. A pesar de la crisis, la empresa mantuvo actividades estratégicas y su influencia en la economía nacional.
+    </p>
+  </section>
+
+  <!-- SECCIÓN RENACIONALIZACIÓN -->
+  <section id="renacionalizacion">
+    <h2>Renacionalización (2006)</h2>
+    <p>
+      En 2006, el gobierno de Evo Morales promovió la renacionalización de los hidrocarburos, devolviendo el control total de YPFB al Estado boliviano. Se renegociaron contratos con empresas extranjeras y se fortaleció la inversión en exploración y producción. Esta etapa marcó un hito en la historia de la empresa y la consolidó como un símbolo de soberanía energética.
+    </p>
+  </section>
+
+  <!-- SECCIÓN ACTUALIDAD -->
+  <section id="actualidad">
+    <h2>Actualidad y Futuro</h2>
+    <p>
+      Hoy, YPFB es la principal empresa estatal de hidrocarburos de Bolivia, responsable de la producción de gas natural, refinación de petróleo, transporte y comercialización. Ha expandido sus operaciones hacia proyectos de energía renovable y participa activamente en el desarrollo tecnológico del sector energético. Su misión continúa siendo garantizar la seguridad energética del país y promover el desarrollo económico y social de Bolivia.
+    </p>
+  </section>
+
+  <!-- SECCIÓN GALERÍA -->
+  <section id="galeria">
+    <h2>Galería Histórica</h2>
+    <!-- 
+      CONTENEDOR DE GALERÍA
+      Usa CSS Grid para organizar las imágenes automáticamente
+    -->
+    <div class="galeria">
+      <!-- 
+        ELEMENTO FIGURE
+        Contenedor semántico para imágenes con su descripción
+      -->
+      <figure class="cuadro">
+        <!-- 
+          IMAGEN
+          src: ruta del archivo de imagen
+          alt: texto alternativo para accesibilidad (lectores de pantalla)
+        -->
+        <img src="Acta.png" alt="Acta de Fundación de YPFB">
+        <!-- 
+          DESCRIPCIÓN DE LA IMAGEN
+          figcaption proporciona contexto para la imagen
+        -->
+        <figcaption>
+          <h3>Acta de Fundación</h3>
+          <p>Documento oficial de 1936 firmado en La Paz, marcando la creación de YPFB tras la Guerra del Chaco.</p>
+        </figcaption>
+      </figure>
+      
+      <figure class="cuadro">
+        <img src="Refineria.jpeg" alt="Primera Refinería">
+        <figcaption>
+          <h3>Primera Refinería</h3>
+          <p>Construida en la década de 1940 en Santa Cruz, permitió procesar el petróleo crudo y abastecer el mercado interno.</p>
+        </figcaption>
+      </figure>
+      
+      <figure class="cuadro">
+        <img src="Oleoductos.jpg" alt="Red de Oleoductos">
+        <figcaption>
+          <h3>Red de Oleoductos</h3>
+          <p>Infraestructura para transportar crudo y gas hacia otras regiones y países vecinos, clave para la expansión energética.</p>
+        </figcaption>
+      </figure>
+      
+      <figure class="cuadro">
+        <img src="Nacionalizacion.jpg" alt="Renacionalización 2006">
+        <figcaption>
+          <h3>Renacionalización 2006</h3>
+          <p>Momento histórico de la recuperación del control estatal de YPFB, fortaleciendo la soberanía energética del país.</p>
+        </figcaption>
+      </figure>
+      
+      <figure class="cuadro">
+        <img src="Actualidad.jpg" alt="YPFB Actualidad">
+        <figcaption>
+          <h3>YPFB Hoy</h3>
+          <p>Operaciones actuales de la empresa, incluyendo producción de gas, refinación, transporte y proyectos de energía sostenible.</p>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 
+    PIE DE PÁGINA
+    Información de copyright y cierre
+  -->
+  <footer>
+    <!-- 
+      SÍMBOLO DE COPYRIGHT
+      &copy; se muestra como © en el navegador
+    -->
+    <p>&copy; 2025 YPFB - Yacimientos Petrolíferos Fiscales Bolivianos - Todos los derechos reservados</p>
+  </footer>
+
+  <!-- 
+    BOTÓN "IR ARRIBA"
+    Aparece cuando el usuario hace scroll hacia abajo
+    Permite volver al inicio de la página rápidamente
+  -->
+  <button id="top-btn" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+  <!-- 
+    SECCIÓN JAVASCRIPT
+    Contiene código que añade interactividad a la página
+  -->
+  <script>
+    /*
+      FUNCIÓN TOGGLEMENU
+      Controla la apertura y cierre del menú en dispositivos móviles
+    */
+    function toggleMenu() {
+      // Obtiene el elemento del menú por su ID
+      // document.getElementById busca en el documento el elemento con id="nav-menu"
+      const menu = document.getElementById("nav-menu");
+      
+      // Verifica si el menú está actualmente visible
+      // menu.style.display accede a la propiedad CSS 'display' del elemento
+      if (menu.style.display === "flex") {
+        // Si está visible, lo oculta
+        menu.style.display = "none";
+      } else {
+        // Si está oculto, lo muestra
+        menu.style.display = "flex";
+      }
+    }
+
+    /*
+      DETECTOR DE EVENTO DE SCROLL
+      Se ejecuta automáticamente cada vez que el usuario hace scroll en la página
+    */
+    window.onscroll = function() {
+      // Obtiene el botón "ir arriba" por su ID
+      const topBtn = document.getElementById("top-btn");
+      
+      // Verifica cuánto se ha desplazado la página verticalmente
+      // document.documentElement.scrollTop obtiene los píxeles desplazados desde arriba
+      if (document.documentElement.scrollTop > 300) {
+        // Si el desplazamiento es mayor a 300px, muestra el botón
+        topBtn.style.display = "block";
+      } else {
+        // Si es menor a 300px, oculta el botón
+        topBtn.style.display = "none";
+      }
+    };
+  </script>
+
+</body>
+</html>  
